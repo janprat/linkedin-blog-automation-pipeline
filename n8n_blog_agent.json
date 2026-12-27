@@ -1,0 +1,1722 @@
+{
+  "name": "[EMPRESA] · Agent del blog (2 articles + creatius setmanals)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Proposa un tema per al blog de [EMPRESA]",
+        "formDescription": "L'agent tindrà en compte aquest tema en la propera execució setmanal.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Tema",
+              "placeholder": "Ex.: Què canvia amb Veri*Factu el 2027",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enfocament o notes",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Enllaç de referència (opcional)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fa96cdbf-b630-4f11-9d40-914eeea11f0f",
+      "name": "Formulari: proposa un tema",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ENGANXA_AQUI_ID_DEL_GOOGLE_SHEET"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "temes_proposats"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $now.toMillis() }}",
+            "data": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "tema": "={{ $json['Tema'] }}",
+            "notes": "={{ $json['Enfocament o notes'] }}",
+            "enllac": "={{ $json['Enllaç de referència (opcional)'] }}",
+            "estat": "pendent"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tema",
+              "displayName": "tema",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enllac",
+              "displayName": "enllac",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estat",
+              "displayName": "estat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2d674183-1add-410f-9abd-c07d9f8dd9c5",
+      "name": "Guarda tema proposat",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "65789fa3-0a6b-4901-a9c4-0c521968ffe2",
+      "name": "Cada dilluns 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "751c8db4-938a-40b0-b94e-8d7cd08c6e63",
+              "name": "SHEET_ID",
+              "value": "ENGANXA_AQUI_ID_DEL_GOOGLE_SHEET",
+              "type": "string"
+            },
+            {
+              "id": "e889f0c2-519c-46ac-8f44-e77708b28e54",
+              "name": "MEMORIA_DOC_ID",
+              "value": "ENGANXA_AQUI_ID_DEL_GOOGLE_DOC_MEMORIA",
+              "type": "string"
+            },
+            {
+              "id": "f2345b1e-1493-40fd-9b76-6b45e1e42089",
+              "name": "EMAIL_REVISOR",
+              "value": "ENGANXA_AQUI_EMAIL_REVISOR",
+              "type": "string"
+            },
+            {
+              "id": "2a56a899-cedb-4031-ba25-23026fe44c05",
+              "name": "MODEL",
+              "value": "claude-opus-5-5",
+              "type": "string"
+            },
+            {
+              "id": "09623bbb-bd55-4fc4-aaf3-a9ebb2b4ff78",
+              "name": "MODEL_XARXES",
+              "value": "claude-sonnet-5-5",
+              "type": "string"
+            },
+            {
+              "id": "f89abe31-60c2-4c94-a0ac-18e90f8c8bbd",
+              "name": "GEMINI_IMAGE_MODEL",
+              "value": "gemini-3.1-flash-image",
+              "type": "string"
+            },
+            {
+              "id": "ada4ea4e-4d1c-4365-b118-73eff70f4a90",
+              "name": "DRIVE_FOLDER_ID",
+              "value": "ENGANXA_AQUI_ID_CARPETA_DRIVE",
+              "type": "string"
+            },
+            {
+              "id": "6183dce9-3247-49f0-80ce-8d2c19b4bb07",
+              "name": "ESTIL_IMATGE",
+              "value": "Clean flat corporate infographic. Off-white / very light grey background (#F4F5F5). Palette: dark slate (#334155) for text, lines and outlines; teal (#2A9D8F) for highlights, arrows and highlighter strokes; black for the main headline; red only for a 'before/without' label. Bold geometric sans-serif typography (DM Sans / Montserrat style), generous white space, left-aligned. Rounded pill-shaped boxes with thin dark slate outlines, simple thin arrows, a few hand-drawn touches (marker highlight behind a title, a hand-drawn ellipse, a handwritten note). Minimal and professional, like a consultant's slide. No gradients, no 3D, no photos.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "043d2f6a-afcd-46bd-ac9a-f436eb7feaa1",
+      "name": "Configuració",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "={{ $('Configuració').first().json.MEMORIA_DOC_ID }}",
+        "simple": true
+      },
+      "id": "9ce3aa27-e6dd-4671-aaff-d507ef1e76b9",
+      "name": "Llegeix memòria (Google Doc)",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "articles"
+        },
+        "options": {}
+      },
+      "id": "9070cba2-2342-43c2-9502-c9d69e3f539a",
+      "name": "Llegeix articles publicats",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "temes_proposats"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "estat",
+              "lookupValue": "pendent"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "df597885-b0d8-434b-bd07-3dd634e0edc8",
+      "name": "Llegeix temes proposats pendents",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://www.microsoft.com/en-us/power-platform/blog/feed/",
+        "options": {}
+      },
+      "id": "fc067a31-d1e1-4dcf-8637-15d3801aa4f5",
+      "name": "RSS Microsoft Power Platform",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://www.microsoft.com/en-us/microsoft-365/blog/feed/",
+        "options": {}
+      },
+      "id": "fc42b8da-fc3c-4e30-8222-9e3ca178fa55",
+      "name": "RSS Microsoft 365",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://devblogs.microsoft.com/dotnet/feed/",
+        "options": {}
+      },
+      "id": "12a6597c-e9ea-4c05-acef-ac27acd40a20",
+      "name": "RSS .NET Blog",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://www.xataka.com/feedburner.xml",
+        "options": {}
+      },
+      "id": "81bc0a82-c928-4aa3-b31c-fd9171655a2e",
+      "name": "RSS Xataka",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reuneix tot el context per a la tria de temes\nconst cfg = $('Configuració').first().json;\nconst safe = (fn, d) => { try { return fn(); } catch (e) { return d; } };\n\nconst memoria = safe(() => $('Llegeix memòria (Google Doc)').first().json.content, '') || '';\nconst articles = safe(() => $('Llegeix articles publicats').all().map(i => i.json), [])\n  .filter(a => a.titol)\n  .map(a => `- ${a.titol} | ${a.data_publicacio || 's/d'} | ${a.tema || ''} | ${a.url || ''} ${a.nota ? '(' + a.nota + ')' : ''}`)\n  .join('\\n');\nconst proposats = safe(() => $('Llegeix temes proposats pendents').all().map(i => i.json), [])\n  .filter(t => t.tema)\n  .map(t => `- [id ${t.id}] ${t.tema}${t.notes ? ' — ' + t.notes : ''}${t.enllac ? ' (' + t.enllac + ')' : ''}`)\n  .join('\\n');\n\nconst FEEDS = [\"RSS Microsoft Power Platform\", \"RSS Microsoft 365\", \"RSS .NET Blog\", \"RSS Xataka\"];\nconst limit = Date.now() - 8 * 24 * 3600 * 1000;\nlet noticies = [];\nfor (const f of FEEDS) {\n  const items = safe(() => $(f).all().map(i => i.json), []);\n  for (const it of items) {\n    if (!it || !it.title) continue;\n    const d = Date.parse(it.isoDate || it.pubDate || '');\n    if (!isNaN(d) && d < limit) continue;\n    noticies.push(`- [${f.replace('RSS ', '')}] ${it.title} (${(it.isoDate || it.pubDate || '').slice(0, 10)}) ${it.link || ''}`);\n  }\n}\nnoticies = noticies.slice(0, 60).join('\\n');\n\nconst avui = new Date().toISOString().slice(0, 10);\n\nconst system = `Ets l'editor de continguts del blog de [EMPRESA], empresa de software a mida.\nCada setmana tries 2 grans temes per a 2 articles nous del blog. Treballes a partir de la MEMÒRIA de l'empresa, que és la font de veritat sobre serveis, públic, to, regles i decisions.\n\nMEMÒRIA DE L'EMPRESA:\n<memoria>\n${memoria}\n</memoria>`;\n\nconst user = `Avui és ${avui}. Has de trobar TOTS els temes candidats d'aquesta setmana i puntuar-los perquè el sistema esculli els 2 millors.\n\nARTICLES JA PUBLICATS O EN ESBORRANY (per valorar si un tema ja està cobert):\n${articles || '(cap)'}\n\nTEMES PROPOSATS PER L'EQUIP (inclou-los TOTS a la llista de candidats, amb el seu id):\n${proposats || '(cap)'}\n\nTITULARS RECENTS DE LES FONTS RSS (últims 8 dies):\n${noticies || '(cap titular disponible)'}\n\nPots fer servir la cerca web per detectar què és notícia aquesta setmana a les fonts de la secció 8 de la memòria (Microsoft, IA, normativa com Veri*Factu, ciberseguretat, ajuts a pimes). Limita't a notícies dels últims 7-10 dies.\n\nInstruccions:\n1. Fes una llista de 8 a 15 temes candidats: els proposats per l'equip, els que surten de les notícies i alguns de servei que cobreixin els buits de la secció 7. Ajunta en un sol candidat els que parlin del mateix.\n2. Puntua cada candidat de 0 a 10 en cada criteri, amb criteri estricte (un 10 ha de ser excepcional):\n   - rellevancia_servei: com de directament porta a un servei de [EMPRESA].\n   - actualitat: com de nou i urgent és ara mateix (notícia d'aquesta setmana, data límit propera).\n   - buit_blog: com de poc cobert està al blog (0 si ja hi ha un article gairebé igual).\n   - prioritat_negoci: encaix amb els serveis prioritaris de la memòria (Veri*Factu i buits de la secció 7).\n   - interes_public: interès i potencial de cerca per a gerents i responsables IT de pimes.\n3. Justifica la puntuació en una frase.\n4. No citis clients pel nom.\n\nNo calculis el total: ho fa el sistema. Respon NOMÉS amb un objecte JSON vàlid, sense text abans ni després, amb aquest format:\n{\"candidats\":[{\"titol_provisional\":\"...\",\"tipus\":\"actualitat|servei|proposat\",\"servei_empresa\":\"...\",\"per_que_ara\":\"...\",\"angle\":\"...\",\"paraules_clau\":[\"...\"],\"fonts\":[{\"titol\":\"...\",\"url\":\"...\"}],\"articles_relacionats\":[\"url d'un article del blog\"],\"tema_proposat_id\":null,\"puntuacions\":{\"rellevancia_servei\":0,\"actualitat\":0,\"buit_blog\":0,\"prioritat_negoci\":0,\"interes_public\":0},\"justificacio\":\"...\"}]}`;\n\nconst body = {\n  model: 'claude-sonnet-5-5', // rànquing amb Sonnet (més econòmic); la redacció fa servir MODEL\n  max_tokens: 16000,\n  thinking: { type: 'adaptive' },\n  output_config: { effort: 'high' },\n  fallbacks: 'default',\n  system,\n  tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 8 }],\n  messages: [{ role: 'user', content: user }],\n};\nreturn [{ json: { body, system } }];"
+      },
+      "id": "a7c03ea2-1cb4-482a-b4c2-6a1bd336eb67",
+      "name": "Prepara context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "77343357-b96c-401a-80e1-6e83737e7323",
+      "name": "Claude: troba i puntua temes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "function textFinal(resp) {\n  if (resp.stop_reason === 'refusal') throw new Error('Claude ha declinat la petició: ' + JSON.stringify(resp.stop_details || {}));\n  if (resp.stop_reason === 'pause_turn') throw new Error('La resposta s\\'ha pausat (pause_turn). Torna a executar el workflow.');\n  if (resp.stop_reason === 'max_tokens') throw new Error('Resposta tallada per max_tokens.');\n  const blocks = resp.content || [];\n  let lastTool = -1;\n  blocks.forEach((b, i) => { if (b.type === 'web_search_tool_result' || b.type === 'server_tool_use') lastTool = i; });\n  return blocks.slice(lastTool + 1).filter(b => b.type === 'text').map(b => b.text).join('');\n}\nfunction parseJSON(txt) {\n  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');\n  if (a < 0 || b < 0) throw new Error('No s\\'ha trobat JSON a la resposta: ' + txt.slice(0, 500));\n  return JSON.parse(txt.slice(a, b + 1));\n}\n\n// Pesos dels criteris (sumen 1). Es poden ajustar aquí.\nconst PESOS = { rellevancia_servei: 0.30, actualitat: 0.25, buit_blog: 0.20, prioritat_negoci: 0.15, interes_public: 0.10 };\nconst N_ESCOLLITS = 2;\nconst resp = $input.first().json;\nconst data = parseJSON(textFinal(resp));\nconst cands = (data.candidats || []).filter(c => c && c.titol_provisional);\nif (cands.length === 0) throw new Error('Claude no ha retornat cap tema candidat.');\nconst avui = new Date().toISOString().slice(0, 10);\nconst num = v => Math.max(0, Math.min(10, Number(v) || 0));\ncands.forEach(c => {\n  const p = c.puntuacions || {};\n  c.total = Math.round(Object.entries(PESOS).reduce((s, [k, w]) => s + w * num(p[k]), 0) * 100) / 100;\n});\ncands.sort((x, y) => y.total - x.total || num((y.puntuacions||{}).actualitat) - num((x.puntuacions||{}).actualitat));\nreturn cands.map((c, i) => ({ json: {\n  data: avui,\n  posicio: i + 1,\n  escollit: i < N_ESCOLLITS ? 'sí' : 'no',\n  total: c.total,\n  titol_provisional: c.titol_provisional,\n  tipus: c.tipus || '',\n  servei_empresa: c.servei_empresa || '',\n  rellevancia_servei: num((c.puntuacions||{}).rellevancia_servei),\n  actualitat: num((c.puntuacions||{}).actualitat),\n  buit_blog: num((c.puntuacions||{}).buit_blog),\n  prioritat_negoci: num((c.puntuacions||{}).prioritat_negoci),\n  interes_public: num((c.puntuacions||{}).interes_public),\n  justificacio: c.justificacio || '',\n  tema_proposat_id: c.tema_proposat_id || '',\n  fonts: (c.fonts || []).map(f => `${f.titol}: ${f.url}`).join('\\n'),\n  tema: c,\n} }));"
+      },
+      "id": "65d7a4b0-0e22-4884-b1b3-d2edcf084d42",
+      "name": "Puntua i ordena els temes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ranking"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $json.data }}",
+            "posicio": "={{ $json.posicio }}",
+            "escollit": "={{ $json.escollit }}",
+            "total": "={{ $json.total }}",
+            "titol_provisional": "={{ $json.titol_provisional }}",
+            "tipus": "={{ $json.tipus }}",
+            "servei_empresa": "={{ $json.servei_empresa }}",
+            "rellevancia_servei": "={{ $json.rellevancia_servei }}",
+            "actualitat": "={{ $json.actualitat }}",
+            "buit_blog": "={{ $json.buit_blog }}",
+            "prioritat_negoci": "={{ $json.prioritat_negoci }}",
+            "interes_public": "={{ $json.interes_public }}",
+            "justificacio": "={{ $json.justificacio }}",
+            "tema_proposat_id": "={{ $json.tema_proposat_id }}",
+            "fonts": "={{ $json.fonts }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posicio",
+              "displayName": "posicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escollit",
+              "displayName": "escollit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titol_provisional",
+              "displayName": "titol_provisional",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipus",
+              "displayName": "tipus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "servei_empresa",
+              "displayName": "servei_empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rellevancia_servei",
+              "displayName": "rellevancia_servei",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "actualitat",
+              "displayName": "actualitat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "buit_blog",
+              "displayName": "buit_blog",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioritat_negoci",
+              "displayName": "prioritat_negoci",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "interes_public",
+              "displayName": "interes_public",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "justificacio",
+              "displayName": "justificacio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tema_proposat_id",
+              "displayName": "tema_proposat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fonts",
+              "displayName": "fonts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4ae22e5e-291a-4e2b-bc5c-764cb6fb2122",
+      "name": "Desa el rànquing complet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2640,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const system = $('Prepara context').first().json.system;\nconst cfg = $('Configuració').first().json;\nconst temes = $input.all().map(i => i.json).filter(r => r.escollit === 'sí');\n\nreturn temes.map(r => {\n  const t = r.tema;\n  const user = `Redacta l'article del blog de [EMPRESA] sobre aquest tema (ha quedat en la posició ${r.posicio} del rànquing setmanal, amb ${r.total}/10):\n${JSON.stringify(t, null, 2)}\n\nSegueix al peu de la lletra el to, l'estil, el format i les regles de la memòria:\n- Tracte de tu, registre professional però proper, analogies i alguna frase curta memorable.\n- Entre 800 i 1.100 paraules per idioma. Entrada que planteja el problema, 3-5 subtítols (##), almenys una llista o taula, conclusió i crida a l'acció cap a https://www.example.com/contacte/.\n- 1 o 2 enllaços interns a articles del blog (fes servir els d'articles_relacionats o de la memòria) i enllaç a la font original de cada dada o notícia.\n- No inventis xifres ni casos. No citis clients pel nom.\n- Pots fer servir la cerca web per verificar dades i dates.\n- Escriu la versió en català i una versió en castellà adaptada (no traducció literal), també de tu.\n\nRespon NOMÉS amb un objecte JSON vàlid, sense text abans ni després:\n{\"ca\":{\"titol\":\"...\",\"slug\":\"...\",\"meta_descripcio\":\"màx. 155 caràcters\",\"categoria\":\"Desenvolupament|Power Platform|IA|Normativa|Gestió IT\",\"etiquetes\":[\"...\"],\"article_markdown\":\"...\"},\n \"es\":{\"titol\":\"...\",\"slug\":\"...\",\"meta_descripcio\":\"...\",\"categoria\":\"...\",\"etiquetes\":[\"...\"],\"article_markdown\":\"...\"},\n \"resum\":\"una línia en català\",\"servei_empresa\":\"...\",\"fonts\":[{\"titol\":\"...\",\"url\":\"...\"}]}`;\n  return { json: {\n    tema: Object.assign({}, t, { posicio: r.posicio, total: r.total }),\n    body: {\n      model: cfg.MODEL,\n      max_tokens: 32000,\n      thinking: { type: 'adaptive' },\n      output_config: { effort: 'high' },\n      fallbacks: 'default',\n      system,\n      tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 5 }],\n      messages: [{ role: 'user', content: user }],\n    },\n  } };\n});"
+      },
+      "id": "79d5fd9e-54e6-44a3-89b0-42407fec753a",
+      "name": "Prepara redacció dels 2 millors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "182b8ab5-d394-442e-bc5e-0faeb23116df",
+      "name": "Claude: redacta article (CA + ES)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "function textFinal(resp) {\n  if (resp.stop_reason === 'refusal') throw new Error('Claude ha declinat la petició: ' + JSON.stringify(resp.stop_details || {}));\n  if (resp.stop_reason === 'pause_turn') throw new Error('La resposta s\\'ha pausat (pause_turn). Torna a executar el workflow.');\n  if (resp.stop_reason === 'max_tokens') throw new Error('Resposta tallada per max_tokens.');\n  const blocks = resp.content || [];\n  let lastTool = -1;\n  blocks.forEach((b, i) => { if (b.type === 'web_search_tool_result' || b.type === 'server_tool_use') lastTool = i; });\n  return blocks.slice(lastTool + 1).filter(b => b.type === 'text').map(b => b.text).join('');\n}\nfunction parseJSON(txt) {\n  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');\n  if (a < 0 || b < 0) throw new Error('No s\\'ha trobat JSON a la resposta: ' + txt.slice(0, 500));\n  return JSON.parse(txt.slice(a, b + 1));\n}\n\nconst temes = $('Prepara redacció dels 2 millors').all();\nconst avui = new Date().toISOString().slice(0, 10);\nreturn $input.all().map((item, idx) => {\n  const art = parseJSON(textFinal(item.json));\n  const tema = (temes[idx] && temes[idx].json.tema) || {};\n  return { json: {\n    data: avui,\n    tipus: tema.tipus || '',\n    posicio: tema.posicio || '',\n    total: tema.total || '',\n    tema_proposat_id: tema.tema_proposat_id || '',\n    servei_empresa: art.servei_empresa || tema.servei_empresa || '',\n    resum: art.resum || '',\n    fonts: (art.fonts || []).map(f => `${f.titol}: ${f.url}`).join('\\n'),\n    ca_titol: art.ca.titol, ca_slug: art.ca.slug, ca_meta: art.ca.meta_descripcio,\n    ca_categoria: art.ca.categoria, ca_etiquetes: (art.ca.etiquetes || []).join(', '), ca_article: art.ca.article_markdown,\n    es_titol: art.es.titol, es_slug: art.es.slug, es_meta: art.es.meta_descripcio,\n    es_categoria: art.es.categoria, es_etiquetes: (art.es.etiquetes || []).join(', '), es_article: art.es.article_markdown,\n  } };\n});"
+      },
+      "id": "8a0f1436-f9cf-44e2-9503-4f55610f0ae5",
+      "name": "Parseja articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "esborranys"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $json.data }}",
+            "posicio": "={{ $json.posicio }}",
+            "total": "={{ $json.total }}",
+            "tipus": "={{ $json.tipus }}",
+            "servei_empresa": "={{ $json.servei_empresa }}",
+            "resum": "={{ $json.resum }}",
+            "ca_titol": "={{ $json.ca_titol }}",
+            "ca_slug": "={{ $json.ca_slug }}",
+            "ca_meta": "={{ $json.ca_meta }}",
+            "ca_categoria": "={{ $json.ca_categoria }}",
+            "ca_etiquetes": "={{ $json.ca_etiquetes }}",
+            "ca_article": "={{ $json.ca_article }}",
+            "es_titol": "={{ $json.es_titol }}",
+            "es_slug": "={{ $json.es_slug }}",
+            "es_meta": "={{ $json.es_meta }}",
+            "es_categoria": "={{ $json.es_categoria }}",
+            "es_etiquetes": "={{ $json.es_etiquetes }}",
+            "es_article": "={{ $json.es_article }}",
+            "fonts": "={{ $json.fonts }}",
+            "estat": "pendent de revisió"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posicio",
+              "displayName": "posicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipus",
+              "displayName": "tipus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "servei_empresa",
+              "displayName": "servei_empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resum",
+              "displayName": "resum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_titol",
+              "displayName": "ca_titol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_slug",
+              "displayName": "ca_slug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_meta",
+              "displayName": "ca_meta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_categoria",
+              "displayName": "ca_categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_etiquetes",
+              "displayName": "ca_etiquetes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_article",
+              "displayName": "ca_article",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_titol",
+              "displayName": "es_titol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_slug",
+              "displayName": "es_slug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_meta",
+              "displayName": "es_meta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_categoria",
+              "displayName": "es_categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_etiquetes",
+              "displayName": "es_etiquetes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_article",
+              "displayName": "es_article",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fonts",
+              "displayName": "fonts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estat",
+              "displayName": "estat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "19f49e75-5696-41f6-a8ee-205e6149d873",
+      "name": "Desa esborranys",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3340,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "articles"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "num": "",
+            "titol": "={{ $json.ca_titol }}",
+            "data_publicacio": "",
+            "url": "",
+            "categoria_web": "={{ $json.ca_categoria }}",
+            "tags": "={{ $json.ca_etiquetes }}",
+            "tema": "={{ $json.servei_empresa }}",
+            "resum": "={{ $json.resum }}",
+            "nota": "=Esborrany generat {{ $json.data }} (pendent de publicar)"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "num",
+              "displayName": "num",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "titol",
+              "displayName": "titol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_publicacio",
+              "displayName": "data_publicacio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoria_web",
+              "displayName": "categoria_web",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tags",
+              "displayName": "tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tema",
+              "displayName": "tema",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resum",
+              "displayName": "resum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nota",
+              "displayName": "nota",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d3320a56-2070-4c60-b1e1-e370042a8a16",
+      "name": "Registra temes a la memòria",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuració').first().json;\nconst system = $('Prepara context').first().json.system;\nreturn $input.all().map(i => {\n  const a = i.json;\n  const user = `Prepara el post de LinkedIn i la imatge d'aquest article nou del blog de [EMPRESA].\nSegueix la secció \"Estil LinkedIn\" de la memòria (to, estructura i format visual).\n\nTÍTOL (CA): ${a.ca_titol}\nTÍTOL (ES): ${a.es_titol}\nRESUM: ${a.resum}\nSERVEI DE [EMPRESA]: ${a.servei_empresa}\nARTICLE (ES, extracte):\n${(a.es_article || a.ca_article || '').slice(0, 4000)}\n\nEscriu:\n- ganxo_es: la primera línia del post en castellà. Frase curta, provocadora o irònica, que trenqui una idea establerta (ex.: \"Automatizar un mal proceso solo lo hace fallar más rápido.\", \"Tu Excel no es un ERP.\"). Màx. 12 paraules.\n- linkedin_es: la resta del post en castellà (sense repetir el ganxo), 80-150 paraules. Frases curtes, salts de línia, tracte de tu, to directe i amb un punt d'humor tècnic. Una idea clara de l'article, una frase que connecti amb com treballa [EMPRESA] (\"En [EMPRESA]...\") i el text literal [ENLLAÇ A L'ARTICLE]. Màxim 1-2 emojis.\n- ganxo_ca i linkedin_ca: la mateixa peça adaptada al català.\n- hashtags: 3-5 hashtags per a LinkedIn, separats per espais.\n- imatge: el contingut de la infografia, en CASTELLÀ (és el que llegirà la gent a LinkedIn):\n  - titular: titular principal curt (2-6 paraules), contundent.\n  - destacat: segona línia en MAJÚSCULES o molt curta que remata el titular (ex.: \"LO MEDIMOS.\", \"YA NO ESPERA.\").\n  - layout: tria UN d'aquests: \"comparativa\" (dues columnes abans/després o SIN/CON), \"flux\" (3-5 caixes amb fletxes), \"llista\" (3-4 punts amb icones senzilles), \"frase\" (només titular gran + subtítol).\n  - elements: els textos curts que van dins del layout (màx. 25 paraules en total), indicant què va a cada columna, caixa o punt.\n  - tancament: frase final curta que comença per \"En [EMPRESA]...\" o similar.\n  - anotacio: opcional, una nota curta d'estil manuscrit amb ironia (ex.: \"Sí, ese Excel también cuenta\"), o buit.\n- alt_ca i alt_es: text alternatiu de la imatge (1 frase).\nNo citis clients pel nom. No inventis xifres. Escriu tots els textos de la imatge amb ortografia i accents correctes.\n\nRespon NOMÉS amb un objecte JSON vàlid, sense text abans ni després:\n{\"ganxo_es\":\"...\",\"linkedin_es\":\"...\",\"ganxo_ca\":\"...\",\"linkedin_ca\":\"...\",\"hashtags\":\"#... #...\",\"imatge\":{\"titular\":\"...\",\"destacat\":\"...\",\"layout\":\"comparativa|flux|llista|frase\",\"elements\":\"...\",\"tancament\":\"...\",\"anotacio\":\"\"},\"alt_ca\":\"...\",\"alt_es\":\"...\"}`;\n  return { json: { body: {\n    model: cfg.MODEL_XARXES,\n    max_tokens: 8000,\n    thinking: { type: 'adaptive' },\n    output_config: { effort: 'medium' },\n    fallbacks: 'default',\n    system,\n    messages: [{ role: 'user', content: user }],\n  } } };\n});"
+      },
+      "id": "f7084513-496c-42f5-afc5-b38a1b908b97",
+      "name": "Prepara post de LinkedIn",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3340,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "a0a74d25-6470-4954-b153-6e7bb6564189",
+      "name": "Claude: post de LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3560,
+        650
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "function textFinal(resp) {\n  if (resp.stop_reason === 'refusal') throw new Error('Claude ha declinat la petició: ' + JSON.stringify(resp.stop_details || {}));\n  if (resp.stop_reason === 'pause_turn') throw new Error('La resposta s\\'ha pausat (pause_turn). Torna a executar el workflow.');\n  if (resp.stop_reason === 'max_tokens') throw new Error('Resposta tallada per max_tokens.');\n  const blocks = resp.content || [];\n  let lastTool = -1;\n  blocks.forEach((b, i) => { if (b.type === 'web_search_tool_result' || b.type === 'server_tool_use') lastTool = i; });\n  return blocks.slice(lastTool + 1).filter(b => b.type === 'text').map(b => b.text).join('');\n}\nfunction parseJSON(txt) {\n  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');\n  if (a < 0 || b < 0) throw new Error('No s\\'ha trobat JSON a la resposta: ' + txt.slice(0, 500));\n  return JSON.parse(txt.slice(a, b + 1));\n}\n\n// Negreta Unicode per al ganxo (LinkedIn no té format de text)\nfunction negreta(t) {\n  return (t || '').normalize('NFD').split('').map(ch => {\n    const c = ch.codePointAt(0);\n    if (c >= 65 && c <= 90) return String.fromCodePoint(0x1D400 + c - 65);\n    if (c >= 97 && c <= 122) return String.fromCodePoint(0x1D41A + c - 97);\n    if (c >= 48 && c <= 57) return String.fromCodePoint(0x1D7CE + c - 48);\n    return ch;\n  }).join('').normalize('NFC');\n}\nconst cfg = $('Configuració').first().json;\nconst arts = $('Parseja articles').all().map(i => i.json);\nreturn $input.all().map((item, n) => {\n  const c = parseJSON(textFinal(item.json));\n  const a = arts[n] || {};\n  const im = c.imatge || {};\n  const slug = (a.ca_slug || ('article-' + (n + 1))).replace(/[^a-z0-9-]/gi, '').slice(0, 60);\n  const prompt = `Create a square 1:1 LinkedIn infographic for a software company.\nVISUAL STYLE: ${cfg.ESTIL_IMATGE}\nLAYOUT TYPE: ${im.layout || 'frase'}\nTEXT TO RENDER (in Spanish, exactly as written, correct spelling and accents, no other text):\n- Main headline, large bold sans-serif, dark slate: \"${im.titular || a.es_titol}\"\n- Second line right below, highlighted in teal: \"${im.destacat || ''}\"\n- Content of the ${im.layout || 'frase'} layout: ${im.elements || ''}\n- Closing line near the bottom, dark slate, medium weight: \"${im.tancament || ''}\"\n${im.anotacio ? `- A small handwritten-style annotation, slightly tilted, thin dark slate pen strokes: \"${im.anotacio}\"` : ''}\n- Small text \"[DOMINI]\" in dark slate at the bottom-right corner.\nIMPORTANT: leave the top-right corner completely empty (a blank area about 25% wide and 12% tall) because the company logo will be added there later. Do not draw any logo, brand mark or company name other than the texts above. No photos of people, no stock-photo look.`;\n  return { json: {\n    data: a.data, posicio: a.posicio, ca_titol: a.ca_titol, slug,\n    linkedin_es: negreta(c.ganxo_es) + '\\n\\n' + (c.linkedin_es || ''),\n    linkedin_ca: negreta(c.ganxo_ca) + '\\n\\n' + (c.linkedin_ca || ''),\n    hashtags: c.hashtags || '', prompt_imatge: prompt,\n    alt_ca: c.alt_ca || '', alt_es: c.alt_es || '',\n    gemini_body: {\n      contents: [{ parts: [{ text: prompt }] }],\n      generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },\n    },\n  } };\n});"
+      },
+      "id": "b2539d22-eb38-4ea7-a450-641c15ee5d7f",
+      "name": "Parseja creatius",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3780,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1/models/{{ $('Configuració').first().json.GEMINI_IMAGE_MODEL }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_body) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "e10f3aa8-cc2f-4c61-9c7f-1ed9f4b69541",
+      "name": "Nano Banana: genera imatge",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4000,
+        650
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Busca la imatge (base64) dins la resposta de Gemini i la converteix en fitxer\nfunction findImage(o) {\n  if (!o || typeof o !== 'object') return null;\n  const d = o.inlineData || o.inline_data;\n  if (d && d.data) return { data: d.data, mime: d.mimeType || d.mime_type || 'image/png' };\n  for (const k of Object.keys(o)) { const r = findImage(o[k]); if (r) return r; }\n  return null;\n}\nconst creatius = $('Parseja creatius').all().map(i => i.json);\nreturn $input.all().map((item, n) => {\n  const c = creatius[n] || {};\n  const img = findImage(item.json);\n  const out = { json: { slug: c.slug, data: c.data, error_imatge: img ? '' : JSON.stringify(item.json).slice(0, 500) } };\n  if (img) {\n    const ext = img.mime.includes('jpeg') || img.mime.includes('jpg') ? 'jpg' : 'png';\n    out.binary = { data: { data: img.data, mimeType: img.mime, fileName: `${c.data}-${c.slug}.${ext}`, fileExtension: ext } };\n  }\n  return out;\n});"
+      },
+      "id": "7f473be5-fa05-4bd0-873f-c840939f861c",
+      "name": "Extreu imatge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4220,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $binary.data ? $binary.data.fileName : 'sense-imatge' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.DRIVE_FOLDER_ID }}"
+        },
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "1547c24d-6d5c-4c66-8201-5bc664978d20",
+      "name": "Puja imatge a Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4440,
+        650
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "creatius"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $('Parseja creatius').all()[$itemIndex].json.data }}",
+            "posicio": "={{ $('Parseja creatius').all()[$itemIndex].json.posicio }}",
+            "ca_titol": "={{ $('Parseja creatius').all()[$itemIndex].json.ca_titol }}",
+            "imatge_drive": "={{ $json.id ? 'https://drive.google.com/file/d/' + $json.id + '/view' : 'sense imatge' }}",
+            "linkedin_ca": "={{ $('Parseja creatius').all()[$itemIndex].json.linkedin_ca }}",
+            "linkedin_es": "={{ $('Parseja creatius').all()[$itemIndex].json.linkedin_es }}",
+            "hashtags": "={{ $('Parseja creatius').all()[$itemIndex].json.hashtags }}",
+            "alt_ca": "={{ $('Parseja creatius').all()[$itemIndex].json.alt_ca }}",
+            "alt_es": "={{ $('Parseja creatius').all()[$itemIndex].json.alt_es }}",
+            "prompt_imatge": "={{ $('Parseja creatius').all()[$itemIndex].json.prompt_imatge }}",
+            "estat": "pendent de revisió"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posicio",
+              "displayName": "posicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ca_titol",
+              "displayName": "ca_titol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "imatge_drive",
+              "displayName": "imatge_drive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_ca",
+              "displayName": "linkedin_ca",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_es",
+              "displayName": "linkedin_es",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hashtags",
+              "displayName": "hashtags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "alt_ca",
+              "displayName": "alt_ca",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "alt_es",
+              "displayName": "alt_es",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt_imatge",
+              "displayName": "prompt_imatge",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estat",
+              "displayName": "estat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3c2ae96a-21aa-4374-bc25-b203f480c982",
+      "name": "Desa creatius",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4660,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Converteix markdown simple a HTML per al correu\nfunction md(s) {\n  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n  const inline = t => esc(t)\n    .replace(/\\*\\*(.+?)\\*\\*/g, '<b>$1</b>')\n    .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href=\"$2\">$1</a>');\n  const out = []; let list = null; let table = [];\n  const lines = (s || '').split('\\n');\n  const flushTable = () => {\n    if (!table.length) return;\n    const rows = table.filter(r => !/^\\s*\\|?\\s*:?-{3,}/.test(r));\n    out.push('<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\">' + rows.map((r, i) =>\n      '<tr>' + r.replace(/^\\s*\\||\\|\\s*$/g, '').split('|').map(c => i === 0 ? `<th>${inline(c.trim())}</th>` : `<td>${inline(c.trim())}</td>`).join('') + '</tr>').join('') + '</table>');\n    table = [];\n  };\n  let items = [];\n  const flushItems = () => { if (list) { out.push(`<${list}>` + items.map(i => `<li>${inline(i)}</li>`).join('') + `</${list}>`); list = null; items = []; } };\n  for (const l of lines) {\n    if (/^\\s*\\|/.test(l)) { flushItems(); table.push(l); continue; } else flushTable();\n    let m;\n    if ((m = l.match(/^(#{1,4})\\s+(.*)/))) { flushItems(); out.push(`<h${m[1].length + 1}>${inline(m[2])}</h${m[1].length + 1}>`); }\n    else if ((m = l.match(/^\\s*[-*]\\s+(.*)/))) { if (list !== 'ul') { flushItems(); list = 'ul'; } items.push(m[1]); }\n    else if ((m = l.match(/^\\s*\\d+[.)]\\s+(.*)/))) { if (list !== 'ol') { flushItems(); list = 'ol'; } items.push(m[1]); }\n    else if (l.trim() === '') { flushItems(); }\n    else { flushItems(); out.push(`<p>${inline(l)}</p>`); }\n  }\n  flushItems(); flushTable();\n  return out.join('\\n');\n}\nconst arts = $('Parseja articles').all().map(i => i.json);\nconst creatius = $('Parseja creatius').all().map(i => i.json);\nconst imatges = $('Extreu imatge').all();\nconst drive = $('Puja imatge a Drive').all().map(i => i.json || {});\nconst br = t => esc2(t || '').replace(/\\n/g, '<br>');\nfunction esc2(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }\nconst binary = {};\nimatges.forEach((it, n) => { if (it.binary && it.binary.data) binary['imatge_' + (n + 1)] = it.binary.data; });\nconst teImatges = Object.keys(binary).length > 0;\nif (!teImatges) binary.nota = { data: Buffer.from(\"No s'ha generat cap imatge aquesta setmana. Revisa el node 'Nano Banana: genera imatge'.\").toString('base64'), mimeType: 'text/plain', fileName: 'sense-imatges.txt', fileExtension: 'txt' };\nfunction blocCreatius(n) {\n  const c = creatius[n] || {};\n  const d = drive[n] || {};\n  const link = d.id ? `https://drive.google.com/file/d/${d.id}/view` : '';\n  const img = binary['imatge_' + (n + 1)] ? `Adjunta al correu com a <b>${binary['imatge_' + (n + 1)].fileName}</b>` : '<i>No s\\'ha pogut generar la imatge (revisa el node de Gemini).</i>';\n  return `<h2>Post de LinkedIn</h2>\n<p><b>Imatge:</b> ${img}${link ? ` · <a href=\"${link}\">Obre-la a Drive</a>` : ''}<br><b>Text alternatiu:</b> ${esc2(c.alt_ca || '')}</p>\n<table border=\"1\" cellpadding=\"8\" style=\"border-collapse:collapse;width:100%\"><tr><th></th><th>Català</th><th>Castellano</th></tr>\n<tr><td><b>LinkedIn</b></td><td>${br(c.linkedin_ca)}</td><td>${br(c.linkedin_es)}</td></tr>\n</table>\n<p><b>Hashtags:</b> ${esc2(c.hashtags || '')}</p>`;\n}\nconst parts = arts.map((a, n) => `\n<hr><h1>Article ${n + 1}: ${a.ca_titol}</h1>\n<p><b>Rànquing:</b> posició ${a.posicio} · ${a.total}/10 · <b>Tipus:</b> ${a.tipus} · <b>Servei:</b> ${a.servei_empresa}<br><b>Resum:</b> ${a.resum}</p>\n<h2>Català</h2>\n<p><b>Slug:</b> ${a.ca_slug}<br><b>Meta descripció:</b> ${a.ca_meta}<br><b>Categoria:</b> ${a.ca_categoria} · <b>Etiquetes:</b> ${a.ca_etiquetes}</p>\n${md(a.ca_article)}\n<h2>Castellano</h2>\n<p><b>Slug:</b> ${a.es_slug}<br><b>Meta descripción:</b> ${a.es_meta}<br><b>Categoría:</b> ${a.es_categoria} · <b>Etiquetas:</b> ${a.es_etiquetes}</p>\n${md(a.es_article)}\n${blocCreatius(n)}\n<h3>Fonts</h3><p>${(a.fonts || '').replace(/\\n/g, '<br>')}</p>`).join('\\n');\nconst html = `<p>Hola,</p><p>Aquests són els 2 esborranys d'aquesta setmana per al blog de [EMPRESA]: els 2 temes millor puntuats del rànquing setmanal. Tens el rànquing complet al full \"ranking\" i els esborranys al full \"esborranys\" del Google Sheet. Cada article porta el post de LinkedIn (català i castellà) i la imatge, adjunta i desada a Drive (full \"creatius\"). Revisa'ls i, quan els publiquis, posa la data i l'URL al full \"articles\".</p>${parts}`;\nreturn [{ json: { subject: `Esborranys del blog de [EMPRESA] · ${arts[0] ? arts[0].data : ''}`, html, adjunts: Object.keys(binary).join(',') }, binary }];"
+      },
+      "id": "2ac3c83b-5b8e-47b5-b76b-62de69e80b3f",
+      "name": "Prepara correu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4880,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Configuració').first().json.EMAIL_REVISOR }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ $json.adjunts }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "14f553fc-8e00-49b0-9321-ed07bf7b07d7",
+      "name": "Envia al revisor",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        5100,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ids = $input.all().map(i => String(i.json.tema_proposat_id || '')).filter(Boolean);\nreturn ids.map(id => ({ json: { id, estat: 'fet' } }));"
+      },
+      "id": "2c1e8530-1688-404c-b400-2b38c8b600b6",
+      "name": "Temes proposats utilitzats",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3340,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configuració').first().json.SHEET_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "temes_proposats"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "estat": "fet"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estat",
+              "displayName": "estat",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "191511df-7f46-4483-a1c7-fe78627d8842",
+      "name": "Marca tema com a fet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3560,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Formulari: proposa un tema": {
+      "main": [
+        [
+          {
+            "node": "Guarda tema proposat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada dilluns 8:00": {
+      "main": [
+        [
+          {
+            "node": "Configuració",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuració": {
+      "main": [
+        [
+          {
+            "node": "Llegeix memòria (Google Doc)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llegeix memòria (Google Doc)": {
+      "main": [
+        [
+          {
+            "node": "Llegeix articles publicats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llegeix articles publicats": {
+      "main": [
+        [
+          {
+            "node": "Llegeix temes proposats pendents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Llegeix temes proposats pendents": {
+      "main": [
+        [
+          {
+            "node": "RSS Microsoft Power Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Microsoft Power Platform": {
+      "main": [
+        [
+          {
+            "node": "RSS Microsoft 365",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Microsoft 365": {
+      "main": [
+        [
+          {
+            "node": "RSS .NET Blog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS .NET Blog": {
+      "main": [
+        [
+          {
+            "node": "RSS Xataka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Xataka": {
+      "main": [
+        [
+          {
+            "node": "Prepara context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara context": {
+      "main": [
+        [
+          {
+            "node": "Claude: troba i puntua temes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: troba i puntua temes": {
+      "main": [
+        [
+          {
+            "node": "Puntua i ordena els temes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puntua i ordena els temes": {
+      "main": [
+        [
+          {
+            "node": "Desa el rànquing complet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepara redacció dels 2 millors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara redacció dels 2 millors": {
+      "main": [
+        [
+          {
+            "node": "Claude: redacta article (CA + ES)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: redacta article (CA + ES)": {
+      "main": [
+        [
+          {
+            "node": "Parseja articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parseja articles": {
+      "main": [
+        [
+          {
+            "node": "Desa esborranys",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Registra temes a la memòria",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepara post de LinkedIn",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Temes proposats utilitzats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara post de LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Claude: post de LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: post de LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Parseja creatius",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parseja creatius": {
+      "main": [
+        [
+          {
+            "node": "Nano Banana: genera imatge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nano Banana: genera imatge": {
+      "main": [
+        [
+          {
+            "node": "Extreu imatge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extreu imatge": {
+      "main": [
+        [
+          {
+            "node": "Puja imatge a Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Puja imatge a Drive": {
+      "main": [
+        [
+          {
+            "node": "Desa creatius",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desa creatius": {
+      "main": [
+        [
+          {
+            "node": "Prepara correu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara correu": {
+      "main": [
+        [
+          {
+            "node": "Envia al revisor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Temes proposats utilitzats": {
+      "main": [
+        [
+          {
+            "node": "Marca tema com a fet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid"
+  },
+  "pinData": {}
+}
